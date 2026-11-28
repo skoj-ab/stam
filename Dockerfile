@@ -18,7 +18,7 @@ RUN apt-get update \
     && install -D -m 0644 /tmp/typst/LICENSE /usr/share/licenses/typst/LICENSE \
     && install -D -m 0644 /tmp/typst/NOTICE /usr/share/licenses/typst/NOTICE
 
-FROM oven/bun:1.4.0@sha256:5ff609364c049b54eb0ff560ec96319729a972078ef2c755d758f0c6ef89c2d6 AS dependencies
+FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS dependencies
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
@@ -27,7 +27,7 @@ FROM dependencies AS build
 COPY . .
 RUN bun run build
 
-FROM oven/bun:1.4.0@sha256:5ff609364c049b54eb0ff560ec96319729a972078ef2c755d758f0c6ef89c2d6 AS runtime
+FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS runtime
 WORKDIR /app
 LABEL org.opencontainers.image.title="Stam" \
       org.opencontainers.image.description="A self-hosted share register for Swedish private limited companies" \
